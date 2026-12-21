@@ -2,28 +2,23 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation
 
-fig = plt.figure(figsize=(9, 16))
+fig = plt.figure(figsize=(9, 13))
 ax = fig.add_subplot(111, projection='3d')
-ax.set_facecolor('black')
-fig.patch.set_facecolor('black')
+ax.set_facecolor('white')
+fig.patch.set_facecolor('white')
 
-def draw_lily(frame):
+colors = ['#ffffff', '#ff0000', '#ff69b4', '#ffffff', '#ff0000']
+positions = [(-1.6, 0.6), (-0.8, -0.5), (0, 0.8), (0.8, -0.5), (1.6, 0.6)]
+
+def draw(frame):
     ax.clear()
-    ax.set_xlim(-2, 2)
-    ax.set_ylim(-2, 2)
-    ax.set_zlim(0, 3)
+    ax.set_xlim(-3.5, 3.5)
+    ax.set_ylim(-3.5, 3.5)
+    ax.set_zlim(0, 5.5)
     ax.axis('off')
-    z = np.linspace(0, 2, 50)
-    ax.plot([0]*50, [0]*50, z, color='green', linewidth=3)
-    for i in range(6):
-        angle = i * 60 + frame * 2
-        theta = np.linspace(0, np.pi, 30)
-        r = np.sin(theta) * (1 + frame / 50)
-        x = r * np.cos(np.radians(angle))
-        y = r * np.sin(np.radians(angle))
-        z2 = 2 + np.cos(theta) * 0.5
-        ax.plot(x, y, z2, color='pink', linewidth=2)
-    ax.set_title("For Abdelrahman", color='white', fontsize=20)
+    open_amount = 0.9 + np.sin(frame / 12) * 0.35
 
-ani = FuncAnimation(fig, draw_lily, frames=100, interval=50)
-plt.show()
+    # غلاف البوكيه الابيض
+    for a in np.linspace(0, 360, 30):
+        x = np.linspace(-1.2, 1.2, 20)
+        y = np.linspace(-1
